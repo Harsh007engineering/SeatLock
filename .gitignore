@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment variables (only .env.example templates should be committed)
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+client/.env
+client/.env.*
+
+# Production builds & caches
+dist/
+client/dist/
+.vite/
+coverage/
+
+# Logs, OS, and editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
