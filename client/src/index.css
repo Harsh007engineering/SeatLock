@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+  --bg-page: #fafafb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f4f5;
+  --border-hairline: #e4e4e7;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --accent-cobalt: #2563eb;
+  --dot-color: rgba(9, 9, 11, 0.08);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg-page: #09090b;
+  --bg-surface: #121215;
+  --bg-elevated: #18181c;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --accent-cobalt: #3b82f6;
+  --dot-color: rgba(255, 255, 255, 0.08);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+/* Architectural dot-grid texture for hero and auth canvases */
+.bg-dot-grid {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Prevent scrolling the underlying page while a native modal dialog is open */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Show validation styling only after user interaction or submit attempt */
+.sl-input:user-invalid {
+  border-color: rgb(244 63 94);
+}
+
+.sl-input:user-valid {
+  border-color: rgb(16 185 129 / 0.65);
+}
+
+.sl-input:user-invalid + .sl-error-msg {
+  display: block;
+}
+
+.sl-error-msg {
+  display: none;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
